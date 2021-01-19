@@ -8,3 +8,7 @@ These pages contain information about contributing to and maintaining the JWST c
 Planned work: [[Build 0.1| https://github.com/spacetelescope/romancal/milestone/2]] 
 
 ***
+
+## Contributers
+
+* How to contribute software 
