@@ -1,6 +1,6 @@
 Roman Pipeline team pages!
 
-These pages contain information about contributing to and maintaining the JWST calibration software.
+These pages contain information about contributing to and maintaining the Roman calibration software (romancal).
 
 ***
 **Next release** - March, 2021
