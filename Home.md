@@ -11,5 +11,5 @@ Planned work: [[Build 0.1| https://github.com/spacetelescope/romancal/milestone/
 
 ## Contributers
 
-* How to contribute software 
+* How to contribute software   
 [Workflow for contributors](https://github.com/spacetelescope/jwst/wiki/Workflow)
