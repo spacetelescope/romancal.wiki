@@ -10,7 +10,7 @@ Automatic tests will run on the repository and PRs performing as a minimum a PEP
 
 ## Example Workflow
 
-* Fork the main jwst repository
+* Fork the main romancal repository
 * Create a local copy of the repository you just forked and let it know where the main repository is.
 
     git clone https://github.com/<your-user-name>/romancal.git   
