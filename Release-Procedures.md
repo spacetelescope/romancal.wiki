@@ -4,13 +4,13 @@ Releases are made on release branches. When done the branch is merged with the *
 
 The example below creates a hypothetical release version 2.0.0.
 
-For this setup we assume the release is made in a local directory, other than your romancal working directory, caalled **releases**. This workflow assumes working directly with the *spacetelescope* repository. 
+For this setup we assume the release is made in a local directory, other than your romancal working directory, called **releases**. This workflow assumes working directly with the *spacetelescope* repository. 
 
 Clone the repository on **spacetelescope**.
 
   ```
    cd releases
-   git clone git@github.com:spacetelescope/romancal.git`
+   git clone git@github.com:spacetelescope/romancal.git
   ```
 ### Prepare the release branch ### 
 
