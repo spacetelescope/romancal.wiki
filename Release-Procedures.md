@@ -52,10 +52,10 @@ git branch A.B.x
 git checkout A.B.x
 ```
 
-3. Push the **0.2.0x** branch to **spacetelescope**. Note, that **origin** below refers to the **spacetelescope** repository. 
+3. Push the **0.2.0x** branch to **spacetelescope**. Note, that **upstream** below refers to the **spacetelescope** repository. 
 
 ```
-git push origin 0.2.x 
+git push upstream 0.2.x 
 ```
 
 4. Tag the release branch with the new release and push the tag to the **spacetelescope** repository.
