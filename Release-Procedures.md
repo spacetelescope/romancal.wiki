@@ -2,7 +2,7 @@
 
 Releases are made on release branches. When done the branch is merged with the **stable** branch via a Pull Request (PR).
 
-The example below creates a hypothetical release version 2.0.0.
+The example below creates a hypothetical release version 0.2.0.
 
 For this setup we assume the release is made in a local directory, other than your romancal working directory, called **releases**. This workflow assumes working directly with the *spacetelescope* repository. 
 
@@ -84,8 +84,8 @@ Push the changes to **spacetelescope**. Tag the **main** branch for further deve
 
 ```
 git checkout main
-git tag -a "2.1.0a" -m "tagging for further development"
-git push origin 2.1.0a
+git tag -a "0.3.0a" -m "tagging for further development"
+git push origin 0.3.0a
 ```
 
 ## Publish to test.pypi.org
