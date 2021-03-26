@@ -12,33 +12,59 @@ Clone the repository on **spacetelescope**.
    cd releases
    git clone git@github.com:spacetelescope/romancal.git
   ```
-### Prepare the release branch ### 
+### Prepare the master branch for release ### 
 
 1. Make last changes to the **main** branch. Edit _CHANGES.rst_ to set the release date.
 If necessary make other code changes (there shouldn't really be any changes at this point).
-If necessary update **README.rst**.
 
-2. Make sure you are on the **main** branch. Make a branch for the release. Name the branch **2.0.0x**. Always use a letter at the end of the branch name so that the version number can be used later as a tag. 
+2. Update **README.rst** to show the latest release version in the "Software vs DMS build version map" and be sure to update the date and CRDS_CONTEXT for this release.
+
+3. Create a PR against `upstream/main` and merge it.
+
+### Prepare the release branch ### 
+
+If you're making a major or minor version release, then the release branch will not yet exist.
+Verify that that origin points to your fork and upstream points the central repo. I.e. the following (or ssh equivalents):
+```
+>git remote -v
+origin	https://github.com/ddavis-stsci/romancal (fetch)
+origin	https://github.com/ddavis-stsci/romancal (push)
+upstream	https://github.com/spacetelescope/romancal.git (fetch)
+upstream	https://github.com/spacetelescope/romancal.git (push)
+```
+Make sure you are on the **main** branch. Make a branch for the release. Name the branch **A.B.Cx**. Always use a letter at the end of the branch name so that the version number can be used later as a tag. 
+`Note: My local branch has master while the public repository uses main.`
+
+Update the pointer to main:
+```
+git fetch upstream
+git checkout master
+git pull upstream main
+```
+Check that the last commit in the log is as expected:
+```
+git log
+```
+Create the new branch for release. The name of the release branch should share the major and minor version of your release version, but the patch version should be x. For example, when releasing `0.2.0`, name the branch `0.2.x`.
+```
+git status # should show you are on master.
+git branch A.B.x
+git checkout A.B.x
+```
+
+3. Push the **0.2.0x** branch to **spacetelescope**. Note, that **origin** below refers to the **spacetelescope** repository. 
 
 ```
-git status # should show you are on main.
-git branch 2.0.0x
-git checkout 2.0.0x
-```
-
-3. Push the **2.0.0x** branch to **spacetelescope**. Note, that **origin** below refers to the **spacetelescope** repository.
-
-```
-git push origin 2.0.0x
+git push origin 0.2.x 
 ```
 
 4. Tag the release branch with the new release and push the tag to the **spacetelescope** repository.
 Make sure tests pass on the new branch.
 
 ```
-git checkout 2.0.0x
-git tag -a "2.0.0" -m "tagging release 2.0.0"
-git push origin 2.0.0
+git checkout 0.2.x
+git tag -a "0.2.0" -m "romancal release 0.2.0"
+git push origin 0.2.0
 ```
 
 5. Make a PR against the **stable** branch and after tests pass merge the PR into **stable**. 
@@ -48,7 +74,13 @@ git push origin 2.0.0
 
 ### Prepare main for further development ### 
 
-Checkout **main** and change **Changes.rst** to open a new section for the next release. Push the changes to **spacetelescope**. Tag the **main** branch for further development. The suggested tag is a minimal increment of the latest release version tag, followed by **a**. The tag name should be chosen in such a way that conda would resolve it as the latest tag. 
+Checkout **main** and change **Changes.rst** to open a new section at the top of the file for the next release, e.g. 
+```
+0.3.x (unreleased)
+==================
+```
+
+Push the changes to **spacetelescope**. Tag the **main** branch for further development. The suggested tag is a minimal increment of the latest release version tag, followed by **a**. The tag name should be chosen in such a way that conda would resolve it as the latest tag. 
 
 ```
 git checkout main
@@ -62,7 +94,7 @@ Before proceeding, you will need to `pip install twine`.
 
 1. Checkout the release tag, clean the directory, and make sure umask and permissions are set correctly:
 
-       $ git checkout 2.0.0
+       $ git checkout 0.2.0
        $ git clean -xdf
 
 
@@ -84,9 +116,10 @@ Before proceeding, you will need to `pip install twine`.
 
 ### Make the release official on Github and Pypi ### 
 
+## Pypi Update ##
 1. Checkout the release tag.
 ```
-git checkout 2.0.0
+git checkout 0.2.0
 ```
 2. Clean the working directory and build the distribution package.
 
@@ -104,5 +137,15 @@ python setup.py build sdist
 ```
 git clean -dfx
 python setup.py build sdist
-twine upload dist/romancal-2.0.0.tar.gz
+twine upload dist/romancal-0.2.0.tar.gz
 ```
+
+Check and verify that Pypi has the latest upload. You can look at [upload history](https://pypi.org/project/romancal/#history) or at the [download](https://pypi.org/project/romancal/#files) area. 
+## Github Update ##
+
+Go to the main github repository and the [release tab](https://github.com/spacetelescope/romancal/releases)
+and draft a new release with the existing A.B.C tag used above. Use a release title "Roman Build A.B rcN" where N is the current release candidate for DMS, and include the changelog. We can always remove the "rcN" part from the title later if, say, rcN+1 turns out to be the final release.
+
+
+### Update artifactory ### 
+**TDB**
