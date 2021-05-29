@@ -2,7 +2,7 @@
 
 Releases are made on release branches. When done the branch is merged with the **stable** branch via a Pull Request (PR).
 
-The example below creates a hypothetical release version 0.2.0.
+The example below creates a hypothetical release version 0.3.0.
 
 For this setup we assume the release is made in a local directory, other than your romancal working directory, called **releases**. This workflow assumes working directly with the *spacetelescope* repository. 
 
@@ -10,16 +10,34 @@ Clone the repository on **spacetelescope**.
 
   ```
    cd releases
-   git clone git@github.com:spacetelescope/romancal.git
+   git clone https://github.com/spacetelescope/romancal.git
+   # Rename spacetelescope remote to upstream
+   git remote rename origin upstream
   ```
-### Prepare the master branch for release ### 
+Clone **your fork** and set up working branch:
+
+  ```
+   git remote add <UserName> https://github.com/<UserName>/romancal.git
+   git checkout -b ReleaseDocs upstream/main
+  ```
+
+### Prepare the main branch for release ### 
 
 1. Make last changes to the **main** branch. Edit _CHANGES.rst_ to set the release date.
 If necessary make other code changes (there shouldn't really be any changes at this point).
 
-2. Update **README.rst** to show the latest release version in the "Software vs DMS build version map" and be sure to update the date and CRDS_CONTEXT for this release.
+2. Update **README.rst** to show the latest release version in the "Software vs DMS build version map" and be sure to update the date and CRDS_CONTEXT for this release. The context can be obtained from Nadia Dencheva or David Kauffman. (Temporarily, it can be obtained from the test server: roman-crds-test.stsci.edu)
 
-3. Create a PR against `upstream/main` and merge it.
+3. Create a PR against upstream/main and merge it.
+
+Commit changes to your fork:
+```
+git add CHANGES.rst README.md 
+git commit -m "Release 0.3.0 document updates."
+git push <UserName> ReleaseDocs
+```
+
+Create Pull Request from the ReleaseDocs branch on your fork to **spacetelescope**.
 
 ### Prepare the release branch ### 
 
