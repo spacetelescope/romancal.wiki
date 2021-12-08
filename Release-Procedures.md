@@ -123,7 +123,7 @@ Before proceeding, you will need to `pip install twine`.
 6. If the package looks good on test.pypi.org and installs OK and the tests pass, then proceed.
 
 ### Make the release official on Github and Pypi ### 
-
+Note: The Pypi update is triggered once the Github release is done. The manual push to Pypi does not need to be done. 
 ## Pypi Update ##
 1. Checkout the release tag.
 ```
