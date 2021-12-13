@@ -50,7 +50,7 @@ upstream	https://github.com/spacetelescope/romancal.git (push)
 
 1. Check that the last commit in the upstream main log is as expected:
 ```
-git log upstream main
+git log upstream/main
 ```
 
 2. Create the new branch for release, based off of the **spacetelescope** main branch. The name of the release branch should share the major and minor version of your release version, but the patch version should be x. For example, when releasing 0.3.0, name the branch 0.3.x.
