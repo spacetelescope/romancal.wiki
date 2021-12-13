@@ -65,8 +65,8 @@ git push upstream 0.3.x
 
 4. Tag the release branch with the new release and push the tag to the forked repository. **Note, make sure GA runs the tests with the public releases of astropy and asdf.**
 ```
-git tag -a “0.3.0” -m "romancal release 0.3.0”
-git push <UserName> 0.3.0
+`git tag -a "0.3.0" -m "romancal release 0.3.0"`
+`git push <UserName> 0.3.0`
 ```
 
 
