@@ -60,13 +60,17 @@ git checkout -b 0.3.x upstream/main
 
 3. Push the 0.3.x branch to **spacetelescope**. Note: this requires having write permission to the **spacetelescope** repository. If you don’t have that, please consult Nadia Dencheva or David Davis.
 ```
-git push upstream 0.3.x 
+git push -u upstream HEAD
 ```
 
+This will trigger Github actions CI and you can follow the tests [here. ](https://github.com/spacetelescope/romancal/actions/) All tests should pass, if not fix the issue and push the changes to HEAD.
+
 4. Tag the release branch with the new release and push the tag to the forked repository. **Note, make sure GA runs the tests with the public releases of astropy and asdf.**
+
+It is useful to include the DMS build along with the build of the calibration pipeline.
 ```
-`git tag -a "0.3.0" -m "romancal release 0.3.0"`
-`git push <UserName> 0.3.0`
+`git tag -a "0.5.0" -m "romancal release 0.5.0 to support DMS build 0.4"`
+`git push <UserName> 0.5.0`
 ```
 
 
