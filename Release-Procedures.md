@@ -23,19 +23,21 @@ Clone **your fork** and set up working branch:
 
 ### Prepare the main branch for release ### 
 
-1. Make last changes to the **main** branch. Edit _CHANGES.rst_ to set the release date.
+1. Make last changes to the `main` branch. Edit `CHANGES.rst` to set the release date.
 If necessary make other code changes (there shouldn't really be any changes at this point).
 
-2. Update _README.rst_ to show the latest release version in the "Software vs DMS build version map" and be sure to update the date and CRDS_CONTEXT for this release. The context can be obtained from Nadia Dencheva or David Kauffman. (Temporarily, it can be obtained from the test server: roman-crds-test.stsci.edu)
+2. Update `README.rst` to show the latest release version in the "Software vs DMS build version map" and be sure to update the date and `CRDS_CONTEXT` for this release. The context can be obtained from Nadia Dencheva or David Kauffman. (Temporarily, it can be obtained from the test server: `roman-crds-test.stsci.edu`)
 
-3. Commit changes to **your fork**:
+3. Update the `requirements-sdp.txt` file, as per instructions in its commentary
+
+4. Commit changes to **your fork**:
 ```
 git add CHANGES.rst README.md 
 git commit -m "Release 0.3.0 document updates."
 git push <UserName> ReleaseDocs
 ```
 
-4. Create Pull Request from the ReleaseDocs branch on **your fork** to **spacetelescope**.
+5. Create Pull Request from the `ReleaseDocs` branch on **your fork** to `spacetelescope`.
 
 ### Prepare the release branch ### 
 
