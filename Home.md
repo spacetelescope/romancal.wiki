@@ -11,5 +11,7 @@ Planned work: [[Build 11| https://github.com/spacetelescope/romancal/milestone/1
 
 ## Contributers
 
-* How to contribute software   
+* How to contribute software  
+
 [Workflow for contributors (JWST)](https://github.com/spacetelescope/jwst/wiki/Workflow)
+* Note: for romancal the branch is main (not master).
