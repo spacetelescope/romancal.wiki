@@ -144,7 +144,7 @@ At this point, you should have the release branch checked out and ready to tag. 
 
 1. Create an annotated tag with a name that matches your intended release. It is useful to include the DMS build along with the build of the calibration pipeline:
    ```shell
-   git tag -a a.b.c -m "Romancal DMS Build x.y"
+   git tag -a a.b.c -m "Romancal DMS Build 23Q4_B11"
    ```
 
 2. Push the new tag to the upstream remote:
