@@ -1,165 +1,236 @@
-## Release Procedures ## 
+This guide assumes that you have cloned `romancal`, and added a remote named `upstream` pointing to the central repository:
+```shell
+git remote add upstream https://github.com/spacetelescope/romancal.git
+```
 
-Releases are made on release branches. When done the branch is merged with the **stable** branch via a Pull Request (PR).
+Before starting the release process, ensure that the latest [Jenkins regression test run for the `main` / `master` branch](https://plwishmaster.stsci.edu:8081/blue/organizations/jenkins/RT%2FRoman/activity) has passed successfully.
 
-The example below creates a hypothetical release version 0.3.0.
+# 1. Update metadata in the `main` / `master` branch
 
-For this setup we assume the release is made in a local directory, other than your romancal working directory, called **releases**. This workflow assumes working directly with the **spacetelescope** repository. 
+1. Edit the change log `CHANGES.rst`; in the entry corresponding to your intended release (`a.b.c (unreleased)`), change `unreleased` to the current date in `YYYY-MM-DD` format. Also add a new change log entry above, with the format `a.b.d (unreleased)`.
+   ```diff
+   +0.16.1 (unreleased)
+   +===================
+   +
+   +
+   +
+   -0.16.0 (unreleased)
+   +0.16.0 (2020-05-04)
+   ===================
+   ```
 
-Clone the repository on **spacetelescope**.
-
+2. Update the `Software vs DMS build version map` section of `README.md` to show the latest release version, date, and the `CRDS_CONTEXT` this release is being currently tested with. This can be obtained from Nadia Dencheva or David Kauffman, and is usually the current operational context. For now, use the test server (`https://roman-crds-test.stsci.edu`):
+  ```shell
+  export CRDS_SERVER_URL=https://roman-crds-test.stsci.edu
+  crds list --operational-context
   ```
-   cd releases
-   git clone https://github.com/spacetelescope/romancal.git
-   # Rename spacetelescope remote to upstream
-   git remote rename origin upstream
-  ```
-Clone **your fork** and set up working branch:
 
-  ```
-   git remote add <UserName> https://github.com/<UserName>/romancal.git
-   git checkout -b ReleaseDocs upstream/main
-  ```
+3. Update the release version and date in `CITATION.cff`, and add any new contributors.
 
-### Prepare the main branch for release ### 
+4. Make sure dependencies in `pyproject.toml` are updated. In particular, ensure that `crds`, `stcal`, `roman_datamodels`, and `rad` include their newest tested versions, and exclude any older versions with incompatible API.
 
-1. Make last changes to the `main` branch. Edit `CHANGES.rst` to set the release date.
-If necessary make other code changes (there shouldn't really be any changes at this point).
+> **Important**\
+> If `stcal` and `stdatamodels` have new updates that change the API used by `romancal`, make sure to use the relevant reference files on Artifactory when testing.
 
-2. Update `README.rst` to show the latest release version in the "Software vs DMS build version map" and be sure to update the date and `CRDS_CONTEXT` for this release. The context can be obtained from Nadia Dencheva or David Kauffman. (Temporarily, it can be obtained from the test server: `roman-crds-test.stsci.edu`)
+5. Update the `requirements-sdp.txt` file, as per its commented instructions.
 
-3. Update the `requirements-sdp.txt` file, as per instructions in its commentary
-
-4. Commit changes to **your fork**:
+6. Commit changes to **your fork**:
 ```
 git add CHANGES.rst README.md 
 git commit -m "Release 0.3.0 document updates."
 git push <UserName> ReleaseDocs
 ```
 
-5. Create Pull Request from the `ReleaseDocs` branch on **your fork** to `spacetelescope`.
+7. Create a Pull Request from the `ReleaseDocs` branch on **your fork** to `spacetelescope/romancal`.
 
-### Prepare the release branch ### 
+If this release is a cherry-picked patch to an release branch, make the changes on the `master` branch first, then cherry-pick and modify as needed over to the release branch. Note that cherry-picked release branches may also need to change `JenkinsfileRT`, so artifact publication happens when then regression tests pass.
 
-If you're making a major or minor version release, then the release branch will not yet exist. Verify that \<UserName\> points to **your fork** and upstream points to the **spacetelescope** repo. I.e. the following (or ssh equivalents):
+# 2. Create or update the release branch
+
+If you're making a major or minor version release, then the release branch will not yet exist. If you're releasing a patch version, then a release branch will already exist. Select one of the next two sections accordingly.
+
+## New major / minor version
+
+1. Fetch and checkout the upstream `main` / `master`:
+   ```shell
+   git fetch --all --tags
+   git checkout -t upstream/master
+   ```
+
+2. Inspect the log to ensure that no commits have snuck in since your change log update:
+   ```shell
+   git log
+   ```
+
+3.  Create a new release branch. The name of the release branch should share the major and minor version of your release version, but the patch version should be `x`. For example, when releasing `1.8.0`, name the branch `release/1.8.x`.
+   ```shell
+   git checkout -b release/a.b.x
+   ```
+
+4. Push the branch to the upstream remote:
+   ```shell
+   git push -u upstream HEAD
+   ```
+
+## Patch release of an existing major / minor version
+
+In the case of a patch release, the release branch will already exist.
+
+1. Checkout and freshen release branch (this assumes that your local branch is already tracking `upstream/release/a.b.x`):
+   ```shell
+   git checkout release/a.b.x
+   git pull
+   ```
+
+2. Cherry-pick relevant commits from `main` / `master` that should be included in the patch release (including the new changelog commit):
+   ```shell
+   git cherry-pick ...
+   ```
+
+   > **Note**\
+   > Alternatively, you can pull **all** changes from `master` into the release branch:
+   > ```shell
+   > git fetch upstream
+   > git pull upstream master
+   > ```
+
+3. Push updates to the upstream remote:
+   ```shell
+   git push upstream HEAD
+   ```
+
+   > **Note**\
+   > If the release branch has diverged from `master`, you will have to run the regression tests on the release branch and have them pass to be able to do the automated release to DMS (see the DMS release section below for details). Additionally, you should tag `main` / `master` with a development tag (i.e. `1.8.9dev`) so the locally-installed version shows correctly.
+
+#### Tips for `git cherry-pick`
+
+Say a bug needs to be fixed in `0.16.0`, and is also present in `master`.
+
+1. Fix the bug on `master` through a PR. Merge it and get the hash of the commit. As an example, let's say the commit hash is `f41120e`.
+
+2. Cherry pick all commits that need to be included in the patch release.
+   ```shell
+   git cherry-pick -x f41120e
+   ```
+
+3. If there are conflicts, resolve them before you continue with other commits. In general, start with the oldest commit so that conflicts are minimized.
+
+> **Warning**\
+> Sometimes a commit is a merge commit with more than one parent. The above command will fail with an error message:
+> ```
+> error: Commit f41120e is a merge but no -m option was given.
+> fatal: cherry-pick failed
+> ```
+> This [discussion](https://stackoverflow.com/questions/12626754/git-cherry-pick-syntax-and-merge-branches) might be helpful.
+>
+> In this case, look at the parents of the commit and choose which one is the ancestor:
+> ```shell
+> git cherry-pick -x -m 1 f41120e
+> ```
+> (this tells `git` to use the first parent)
+
+4. Use `git show` to verify which changes are going into the release branch.
+
+# 3. Review the release branch's latest automated test run
+
+The creation or update of the release branch should trigger [Github Actions CI; you can follow the tests here](https://github.com/spacetelescope/romancal/actions/). All tests should pass; if not, fix the issue and push the changes to `HEAD`.
+
+> **Important**\
+> Make sure the CI runs the tests with the public releases of `astropy` and `asdf`.
+
+# 4. Tag the desired release commit with the release version
+
+At this point, you should have the release branch checked out and ready to tag. Tag the release branch with the new release and push the tag to the forked repository. 
+
+1. Create an annotated tag with a name that matches your intended release. It is useful to include the DMS build along with the build of the calibration pipeline:
+   ```shell
+   git tag -a a.b.c -m "Romancal DMS Build x.y"
+   ```
+
+2. Push the new tag to the upstream remote:
+   ```shell
+   git push upstream a.b.c
+   ```
+
+# 5. Maintain the stable branch (if necessary)
+
+The `stable` branch points to the latest official release of `romancal`. If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
+
+```shell
+git checkout stable
+git reset --hard a.b.c
+git push upstream stable --force
 ```
->git remote -v
-<UserName> https://github.com/<UserName>/romancal.git (fetch)
-<UserName> https://github.com/<UserName>/romancal.git (push)
-upstream	https://github.com/spacetelescope/romancal.git (fetch)
-upstream	https://github.com/spacetelescope/romancal.git (push)
-```
 
-1. Check that the last commit in the upstream main log is as expected:
-```
-git log upstream/main
-```
+# 6. Publish to `test.pypi.org`
 
-2. Create the new branch for release, based off of the **spacetelescope** main branch. The name of the release branch should share the major and minor version of your release version, but the patch version should be x. For example, when releasing 0.3.0, name the branch 0.3.x.
-```
-git checkout -b 0.3.x upstream/main
-```
+This step is optional, but it is a good smoke check, especially if there have been any changes to the install procedure (i.e. `setup.py`, `setup.cfg`, `pyproject.toml`) since the last release, or any changes to `README.md` or anything else that gets included in `long_description` in `setup.cfg`.
 
-3. Push the 0.3.x branch to **spacetelescope**. Note: this requires having write permission to the **spacetelescope** repository. If you don’t have that, please consult Nadia Dencheva or David Davis.
-```
-git push -u upstream HEAD
-```
+This step requires permissions to write to `test.pypi.org` for `romancal`.
 
-This will trigger Github actions CI and you can follow the tests [here. ](https://github.com/spacetelescope/romancal/actions/) All tests should pass, if not fix the issue and push the changes to HEAD.
-
-4. Tag the release branch with the new release and push the tag to the forked repository. **Note, make sure GA runs the tests with the public releases of astropy and asdf.**
-
-It is useful to include the DMS build along with the build of the calibration pipeline.
-```
-`git tag -a "0.5.0" -m "romancal release 0.5.0 to support DMS build 0.4"`
-`git push <UserName> 0.5.0`
-```
-
-
-
-
-### Prepare main for further development ### 
-
-1. Edit Changes.rst to add a new section at the top of the file for the next release, e.g.
-```
-0.3.x (unreleased)
-==================
-```
-
-2. Commit changes to **your fork**:
-```
-git add CHANGES.rst 
-git commit -m "Release 0.3.x document updates."
-git push <UserName> 0.3.x
-```
-
-3. Create Pull Request from the 0.3.x branch on **your fork** to **spacetelescope**.
-
-4. Tag the main branch for further development. The suggested tag is a minimal increment of the latest release version tag, followed by a. The tag name should be chosen in such a way that conda would resolve it as the latest tag. Again note: this requires having write permission to the **spacetelescope** repository. If you don’t have that, please consult Nadia Dencheva or David Davis.
-```
-git tag -a “0.3.0a” -m "tagging for further development"
-git push upstream 0.3.0a
-```
-
-
-## Publish to test.pypi.org
-
-Before proceeding, you will need to `pip install twine`.
+Before proceeding, you will need the `twine` and `build` packages:
+```shell
+pip install twine build
+``` 
 
 1. Checkout the release tag, clean the directory, and make sure umask and permissions are set correctly:
+   ```shell
+   git checkout a.b.c
+   git clean -xdf
+   umask 0022
+   chmod -R a+Xr .
+   ```
 
-       $ git checkout 0.3.0
-       $ git clean -xdf
+2. Check the package setup and create the package sdist and wheel:
+   ```shell
+   python -m build .
+   ```
 
+3. Upload the package to PyPi's test server (you need an account and be added as maintainer):
+   ```shell
+   twine check --strict dist/*
+   twine upload --repository testpypi dist/*
+   ```
 
-2. Upload the package to PyPi's test server (you need an account and be added as maintainer):
+4. Check that it looks good on [the test server](https://test.pypi.org/project/romancal/). Make sure it installs without errors in a new environment:
+   ```shell
+   pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple romancal[test]==a.b.c
+   pip install pytest-xdist
+   ```
 
-       $ twine upload --repository testpypi dist/*
-
-4. Check that it looks good on the test server.  Make sure it installs without errors in a new virtual env:
-
-       $ pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple romancal[test]
-
-5. Run the tests on the installed package.  Change to a directory that does not contain the `romancal` source and confirm that tests pass on the installed package.:
-
-       $ pushd /
-       $ pytest romancal
-       $ popd
+5. Run the tests on the installed package. Change to a directory that does not contain the `romancal` source and confirm that tests pass on the installed package.
+   ```shell
+   pushd /
+   pytest -n auto --pyargs romancal
+   popd
+   ```
 
 6. If the package looks good on test.pypi.org and installs OK and the tests pass, then proceed.
 
-### Make the release official on Github and Pypi ### 
-Note: The Pypi update is triggered once the Github release is done. The manual push to Pypi does not need to be done. 
-## Pypi Update ##
-1. Checkout the release tag.
-```
-git checkout 0.3.0
-```
-2. Clean the working directory and build the distribution package.
+# 8. Make a GitHub release and publish the package to PyPI
 
-```
-git clean -dfx
-python setup.py build sdist
-```
+## Create a new GitHub release
 
-3. Test the distribution by going into the **dist** directory , unpacking and running the tests.
-  Make sure the tests are run with the stable versions (publicly released versions) of astropy and asdf.
-  If the tests pass with stable versions, proceed with the release.
+1. Visit the [`spacetelescope/romancal` repository's releases page](https://github.com/spacetelescope/romancal/releases).
 
-4. Clean after the tests and build the distribution again. Upload the package to PYPI.
+2. Click [Draft a new release](https://github.com/spacetelescope/romancal/releases/new).
 
-```
-git clean -dfx
-python setup.py build sdist
-twine upload dist/romancal-0.3.0.tar.gz
+3. Select the existing tag that you just created and pushed, and title the release `Romancal Build x.y rcN`, where `N` is the current release candidate for DMS (we can always remove the `rcN` part from the title later if this turns out to be the final release).
+
+5. `Publish` the release.
+
+## Validate that the package did publish to PyPI
+
+Publishing the GitHub release should trigger [an automated workflow that should build the wheel and source distribution and publish the package to PyPI](https://github.com/spacetelescope/romancal/actions/workflows/publish-to-pypi.yml). 
+
+After this workflow completes, you can confirm that the new release appears on PyPI:
+https://pypi.org/project/romancal/#history
+
+Additionally, you can test installing the new version with `pip`:
+```shell
+pip install romancal==a.b.c
 ```
 
-Check and verify that Pypi has the latest upload. You can look at [upload history](https://pypi.org/project/romancal/#history) or at the [download](https://pypi.org/project/romancal/#files) area. 
-## Github Update ##
+# 9. Deliver the release to DMS
 
-Go to the main github repository and the [release tab](https://github.com/spacetelescope/romancal/releases)
-and draft a new release with the existing A.B.C tag used above. Use a release title "Roman Build A.B rcN" where N is the current release candidate for DMS, and include the changelog. We can always remove the "rcN" part from the title later if, say, rcN+1 turns out to be the final release.
-
-
-### Update artifactory ### 
-**TDB**
+TBD
