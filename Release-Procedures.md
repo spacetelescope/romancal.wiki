@@ -231,6 +231,18 @@ Additionally, you can test installing the new version with `pip`:
 pip install romancal==a.b.c
 ```
 
-# 9. Deliver the release to DMS
+# 9. Prepare `main` / `master` for further development
+
+1. Make sure `CHANGES.rst` has a section for the next release.
+
+2. **If the commit with the release tag is not on `main` / `master`**, you should tag the next commit on `main` / `master` with a development tag (i.e. if we just released version `1.2.1` on `release/1.2.x`, the development tag should be `1.2.2.dev` on the `main` / `master` commit directly after the divergence). This allows `setuptools-scm` to show the correct version when installing the package locally (`pip install .`).
+   ```
+   git fetch upstream
+   git checkout upstream/master
+   git tag -a a.b.d.dev -m "development tag after divergence"
+   git push upstream a.b.d.dev
+   ```
+
+# 10. Deliver the release to DMS
 
 TBD
