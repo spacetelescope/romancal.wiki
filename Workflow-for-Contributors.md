@@ -68,3 +68,16 @@ You can look at the changes online. If everything looks good, create a PR agains
 
 * Add relevant labels, milestones and link to issues (#issue number) and ask for a review.
 * After the review and when Travis tests pass, merge using the web interface.
+
+### Setting up a developer environment
+
+- Create a new environment
+- cd into the romancal repository working directory
+- Install developer dependencies using the `requirements-dev-st` file
+
+  cd romancal
+  pip install -r requirements-dev-st.txt
+
+- install `romancal` and test packages in this environment
+
+  pip install .[test]
