@@ -74,10 +74,12 @@ You can look at the changes online. If everything looks good, create a PR agains
 - Create a new environment
 - cd into the romancal repository working directory
 - Install developer dependencies using the `requirements-dev-st` file
-
+   
+  ```
   cd romancal
   pip install -r requirements-dev-st.txt
+  ```
 
 - install `romancal` and test packages in this environment
 
-  pip install .[test]
+  `pip install .[test]`
