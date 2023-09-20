@@ -1,0 +1,21 @@
+To run the full Roman regression test suite against code contained in a PR branch, go to the RT Jenkins pipeline page that's dedicated to making special runs for developers: https://plwishmaster.stsci.edu:8081/job/RT/job/Roman-Developers-Pull-Requests/
+
+Before running the tests, you need to configure the Jenkins pipeline to use the PR code branch. To do this, first click the "Configure" link on the left hand side of the page:
+
+![Screen Shot 2022-04-20 at 7 57 57 AM](https://user-images.githubusercontent.com/12860084/164226729-2627b135-b6de-467a-8dad-2d33f8c0ce2e.png)
+
+
+Second, on the new page that appears, scroll down to the Pipeline section and update the Repository URL and Branch Specifier fields to select a branch of `romancal`.  The default settings for these, which will test against the master branch, are "https://github.com/spacetelescope/romancal.git" and "\*/master". To test against a particular PR branch, set the Repository URL to the developer's repository, e.g. "https://github.com/mcara/romancal.git" and set Branch Specifier to the PR branch name, e.g. "\*/fix-tweakreg-mltichip-test":
+
+![Screen Shot 2022-04-20 at 8 07 11 AM](https://user-images.githubusercontent.com/12860084/164227214-09a0d88b-33d5-4bad-9fdd-3b800b2707b6.png)
+
+Scroll down and click the "SAVE" button to save your settings and return to the main page. Click "Build with Parameters" (just above "Configure"), which summons the following form:
+
+![Screen Shot 2022-04-20 at 8 10 49 AM](https://user-images.githubusercontent.com/12860084/164227606-a0d543ba-a5b4-4f61-8526-fd8544554b71.png)
+
+
+The branch of `romancal` has already been selected by the previous steps, but if you need a dev branch of one or more dependencies, enter them as pip requirements in the OVERRIDE_REQUIREMENTS parameter.  For example, to override stcal to a dev branch, add a line like this:
+
+git+https://github.com/<username>/stcal.git@<branch>
+
+Press BUILD to start the tests.  A new job should appear on the pipeline's main page.
