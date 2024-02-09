@@ -40,11 +40,11 @@ Before starting the release process, ensure that the latest [Jenkins regression 
 6. Commit changes to **your fork**:
 ```
 git add CHANGES.rst README.md 
-git commit -m "Release 0.3.0 document updates."
-git push <UserName> ReleaseDocs
+git commit -m "metadata updates for release 0.3.0"
+git push <UserName> release_metadata
 ```
 
-7. Create a Pull Request from the `ReleaseDocs` branch on **your fork** to `spacetelescope/romancal`.
+7. Create a Pull Request from the `release_metadata` branch on **your fork** to `spacetelescope/romancal`.
 
 If this release is a cherry-picked patch to an release branch, make the changes on the `master` branch first, then cherry-pick and modify as needed over to the release branch. Note that cherry-picked release branches may also need to change `JenkinsfileRT`, so artifact publication happens when then regression tests pass.
 
