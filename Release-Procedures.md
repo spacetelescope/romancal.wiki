@@ -29,8 +29,11 @@ Before starting the release process, ensure that the latest [Jenkins regression 
 
 4. Make sure dependencies in `pyproject.toml` are updated. In particular, ensure that `crds`, `stcal`, `roman_datamodels`, and `rad` include their newest tested versions, and exclude any older versions with incompatible API.
 
-> **Important**\
+> [!IMPORTANT]
 > If `stcal` and `stdatamodels` have new updates that change the API used by `romancal`, make sure to use the relevant reference files on Artifactory when testing.
+
+> [!CAUTION]
+> **PyPI will reject any submission with Git dependencies in its metadata** (i.e. `git+https://github.com/spacetelescope/rad.git@main`). Dependencies **must** be defined against a released version available on PyPI (i.e. `rad>=0.17.0`).
 
 5. Update the `requirements-sdp.txt` file, as per its commented instructions.
 
