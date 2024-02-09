@@ -90,7 +90,7 @@ In the case of a patch release, the release branch will already exist.
    git cherry-pick ...
    ```
 
-> [!NOTE]
+> [!TIP]
 > Alternatively, you can pull **all** changes from `master` into the release branch:
 > ```shell
 > git fetch upstream
@@ -102,7 +102,7 @@ In the case of a patch release, the release branch will already exist.
    git push upstream HEAD
    ```
 
-> [!NOTE]
+> [!IMPORTANT]
 > If the release branch has diverged from `master`, you will have to run the regression tests on the release branch and have them pass to be able to do the automated release to DMS (see the DMS release section below for details). Additionally, you should tag `main` / `master` with a development tag (i.e. `1.8.9dev`) so the locally-installed version shows correctly.
 
 #### Tips for `git cherry-pick`
