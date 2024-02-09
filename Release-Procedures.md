@@ -90,20 +90,20 @@ In the case of a patch release, the release branch will already exist.
    git cherry-pick ...
    ```
 
-   > **Note**\
-   > Alternatively, you can pull **all** changes from `master` into the release branch:
-   > ```shell
-   > git fetch upstream
-   > git pull upstream master
-   > ```
+> [!NOTE]
+> Alternatively, you can pull **all** changes from `master` into the release branch:
+> ```shell
+> git fetch upstream
+> git pull upstream master
+> ```
 
 3. Push updates to the upstream remote:
    ```shell
    git push upstream HEAD
    ```
 
-   > **Note**\
-   > If the release branch has diverged from `master`, you will have to run the regression tests on the release branch and have them pass to be able to do the automated release to DMS (see the DMS release section below for details). Additionally, you should tag `main` / `master` with a development tag (i.e. `1.8.9dev`) so the locally-installed version shows correctly.
+> [!NOTE]
+> If the release branch has diverged from `master`, you will have to run the regression tests on the release branch and have them pass to be able to do the automated release to DMS (see the DMS release section below for details). Additionally, you should tag `main` / `master` with a development tag (i.e. `1.8.9dev`) so the locally-installed version shows correctly.
 
 #### Tips for `git cherry-pick`
 
@@ -118,7 +118,7 @@ Say a bug needs to be fixed in `0.16.0`, and is also present in `master`.
 
 3. If there are conflicts, resolve them before you continue with other commits. In general, start with the oldest commit so that conflicts are minimized.
 
-> **Warning**\
+> [!WARNING]
 > Sometimes a commit is a merge commit with more than one parent. The above command will fail with an error message:
 > ```
 > error: Commit f41120e is a merge but no -m option was given.
@@ -138,8 +138,8 @@ Say a bug needs to be fixed in `0.16.0`, and is also present in `master`.
 
 The creation or update of the release branch should trigger [Github Actions CI; you can follow the tests here](https://github.com/spacetelescope/romancal/actions/). All tests should pass; if not, fix the issue and push the changes to `HEAD`.
 
-> **Important**\
-> Make sure the CI runs the tests with the public releases of `astropy` and `asdf`.
+> [!IMPORTANT]
+> Make sure the CI runs the tests with the latest public releases of `astropy` and `asdf`.
 
 # 4. Tag the desired release commit with the release version
 
