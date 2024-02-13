@@ -19,7 +19,7 @@ Before starting the release process, ensure that the latest [Jenkins regression 
    ===================
    ```
 
-2. Update the `Software vs DMS build version map` section of `README.md` to show the latest release version, date, and the `CRDS_CONTEXT` this release is being currently tested with. This can be obtained from Nadia Dencheva or David Kauffman, and is usually the current operational context. For now, use the test server (`https://roman-crds-test.stsci.edu`):
+2. Update the `Software vs DMS build version map` section of `README.md` to show the latest release version, date, and the `CRDS_CONTEXT` this release is being currently tested with. This can be obtained from Nadia Dencheva, and is usually the current operational context. For now, use the test server (`https://roman-crds-test.stsci.edu`):
   ```shell
   export CRDS_SERVER_URL=https://roman-crds-test.stsci.edu
   crds list --operational-context
