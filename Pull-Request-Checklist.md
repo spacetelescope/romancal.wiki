@@ -1,5 +1,5 @@
 - [ ] **request a review from someone specific**, to avoid making the maintainers review every PR
-- [x] add a build milestone, i.e. `24Q4_B15` (use the [latest build](https://github.com/spacetelescope/romancal/milestones) if not sure)
+- [ ] add a build milestone, i.e. `24Q4_B15` (use the [latest build](https://github.com/spacetelescope/romancal/milestones) if not sure)
 - [ ] Does this PR change user-facing code / API?
   - [ ] add an entry to `CHANGES.rst` within the relevant release section (otherwise add the `no-changelog-entry-needed` label to this PR)
   - [ ] update or add relevant tests
