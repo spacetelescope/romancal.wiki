@@ -3,9 +3,9 @@ Roman Pipeline team pages!
 These pages contain information about contributing to and maintaining the Roman calibration software (romancal).
 
 ***
-**Next release** - Sept, 2023
+**Next release** - Dec, 2024
 
-Planned work: [[Build 11| https://github.com/spacetelescope/romancal/milestone/14]] 
+Planned work: [[Build 16| https://github.com/spacetelescope/romancal/milestone/19]] 
 
 ***
 
