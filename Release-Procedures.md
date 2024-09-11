@@ -7,7 +7,7 @@ Before starting the release process, ensure that the latest [Jenkins regression 
 
 # 1. Update metadata in the `main` / `master` branch
 
-1. Run `towncrier build` with the desired release version, to build the next changelog entry in `CHANGES.rst` from fragments in the `changes/` directory.
+1. Run `towncrier build` with the desired release version, to build the next changelog entry in `CHANGES.rst` from fragments in the `changes/` directory:
 
     ```shell
     pip install towncrier
