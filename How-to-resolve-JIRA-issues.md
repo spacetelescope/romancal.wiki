@@ -1,4 +1,4 @@
-Every Pull Request should have a JIRA ticket. Every ticket must be linked to an epic.
+Every Pull Request should have a JIRA ticket. Every ticket must be linked to an epic (these can be found by searching for example `assignee = dencheva and fixVersion = 25Q1_B16 and type = Epic`).
 
 After a PR is merged:
 
