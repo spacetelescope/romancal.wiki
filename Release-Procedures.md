@@ -251,4 +251,4 @@ pip install romancal==a.b.c
 
 > [!TIP]
 > ## Delivering new revisions of the same version / build
-> To deliver another revision of the same version, increment the `meta.rc` number in the delivery configuration file (`.ini`), then re-run the [`Publish Pipeline` workflow](https://github.com/spacetelescope/datapipeline-workflows/actions/workflows/pipeline_run.yml) and [`Index Pipeline` workflow](https://github.com/spacetelescope/datapipeline-workflows/actions/workflows/pipeline_index.yml) workflows.
+> To deliver another revision of the same version, increment the `meta.rc` number in the delivery configuration file (`.ini`), then re-run the [`Publish Pipeline`](https://github.com/spacetelescope/datapipeline-workflows/actions/workflows/pipeline_run.yml) and [`Index Pipeline`](https://github.com/spacetelescope/datapipeline-workflows/actions/workflows/pipeline_index.yml) workflows.
