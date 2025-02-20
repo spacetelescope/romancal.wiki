@@ -243,4 +243,8 @@ pip install romancal==a.b.c
 
 # 10. Deliver the release to DMS
 
-TBD
+1. Backup the `dev` directory from https://bytesalad.stsci.edu/ui/repos/tree/General/roman-pipeline/dev to a new directory under `build/` with the released version name; for example, `roman-pipeline/build/0.18.0/`
+2. Create a new `stasis` delivery configuration with a new revision number. See [the documentation](https://github.com/spacetelescope/stasis/blob/master/README.md#step-2-create-a-delivery-configuration) for instructions [and an example for `ROMANDP`](https://ssb.stsci.edu/zburnett/ROMANDP-0.18.0-3.ini). Put it on the shared drive, or at a publicly accessible URL.
+3. Run the [`Publish Pipeline` workflow](https://github.com/spacetelescope/datapipeline-workflows/actions/workflows/pipeline_run.yml), pointing the `Delivery file` box to a public 
+4. Run the [`Index Pipeline` workflow](https://github.com/spacetelescope/datapipeline-workflows/actions/workflows/pipeline_index.yml) to update the website at https://ssb.stsci.edu/stasis/releases/roman/
+5. Check https://ssb.stsci.edu/stasis/releases/roman/ to see the newest delivered release.
