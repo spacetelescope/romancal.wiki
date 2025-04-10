@@ -30,16 +30,14 @@ Before starting the release process, ensure that the latest [Jenkins regression 
 > [!CAUTION]
 > **PyPI will reject any submission with Git dependencies in its metadata** (i.e. `git+https://github.com/spacetelescope/rad.git@main`). Dependencies **must** be defined against a released version available on PyPI (i.e. `rad>=0.17.0`).
 
-5. Update the `requirements-sdp.txt` file, as per its commented instructions.
-
-6. Commit changes to **your fork**:
+5. Commit changes to **your fork**:
 ```
 git add CHANGES.rst README.md 
 git commit -m "metadata updates for release 0.3.0"
 git push <UserName> release_metadata
 ```
 
-7. Create a Pull Request from the `release_metadata` branch on **your fork** to `spacetelescope/romancal`.
+6. Create a Pull Request from the `release_metadata` branch on **your fork** to `spacetelescope/romancal`.
 
 If this release is a cherry-picked patch to an release branch, make the changes on the `master` branch first, then cherry-pick and modify as needed over to the release branch. Note that cherry-picked release branches may also need to change `JenkinsfileRT`, so artifact publication happens when then regression tests pass.
 
