@@ -20,24 +20,22 @@ Before starting the release process, ensure that the latest [Jenkins regression 
   crds list --operational-context
   ```
 
-3. Update the release version and date in `CITATION.cff`, and add any new contributors.
-
-4. Make sure dependencies in `pyproject.toml` are updated. In particular, ensure that `crds`, `stcal`, `roman_datamodels`, and `rad` include their newest tested versions, and exclude any older versions with incompatible API.
+3. Make sure dependencies in `pyproject.toml` are updated. In particular, ensure that `crds`, `stcal`, and `roman_datamodels` include their newest tested versions, and exclude any older versions with incompatible API.
 
 > [!IMPORTANT]
 > If `stcal` and `stdatamodels` have new updates that change the API used by `romancal`, make sure to use the relevant reference files on Artifactory when testing.
 
 > [!CAUTION]
-> **PyPI will reject any submission with Git dependencies in its metadata** (i.e. `git+https://github.com/spacetelescope/rad.git@main`). Dependencies **must** be defined against a released version available on PyPI (i.e. `rad>=0.17.0`).
+> **PyPI will reject any submission with Git dependencies in its metadata** (i.e. `git+https://github.com/spacetelescope/rad.git@main`). Dependencies **must** be defined against a released version available on PyPI (i.e. `roman_datamodels>=0.17.0`).
 
-5. Commit changes to **your fork**:
+4. Commit changes to **your fork**:
 ```
 git add CHANGES.rst README.md 
 git commit -m "metadata updates for release 0.3.0"
 git push <UserName> release_metadata
 ```
 
-6. Create a Pull Request from the `release_metadata` branch on **your fork** to `spacetelescope/romancal`.
+5. Create a Pull Request from the `release_metadata` branch on **your fork** to `spacetelescope/romancal`.
 
 If this release is a cherry-picked patch to an release branch, make the changes on the `master` branch first, then cherry-pick and modify as needed over to the release branch. Note that cherry-picked release branches may also need to change `JenkinsfileRT`, so artifact publication happens when then regression tests pass.
 
