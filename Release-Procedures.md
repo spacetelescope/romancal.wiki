@@ -26,7 +26,7 @@ Before starting the release process, ensure that the latest [Jenkins regression 
 > If `stcal` and `stdatamodels` have new updates that change the API used by `romancal`, make sure to use the relevant reference files on Artifactory when testing.
 
 > [!CAUTION]
-> **PyPI will reject any submission with Git dependencies in its metadata** (i.e. `git+https://github.com/spacetelescope/rad.git@main`). Dependencies **must** be defined against a released version available on PyPI (i.e. `roman_datamodels>=0.17.0`).
+> **PyPI will reject any submission with Git dependencies in its metadata** (i.e. `git+https://github.com/spacetelescope/roman_datamodels.git@main`). Dependencies **must** be defined against a released version available on PyPI (i.e. `roman_datamodels>=0.17.0`).
 
 4. Commit changes to **your fork**:
 ```
