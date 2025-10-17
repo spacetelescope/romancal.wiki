@@ -246,3 +246,7 @@ pip install romancal==a.b.c
 > [!TIP]
 > ## Delivering new revisions of the same version / build
 > To deliver another revision of the same version, increment the `meta.rc` number in the delivery configuration file (`.ini`), then re-run the [`Publish Pipeline`](https://github.com/spacetelescope/datapipeline-workflows/actions/workflows/pipeline_run.yml) and [`Index Pipeline`](https://github.com/spacetelescope/datapipeline-workflows/actions/workflows/pipeline_index.yml) workflows.
+
+## Delivering an intermediate release
+
+An "intermediate" release is an internal-only release that does NOT go to PyPI, and only uses `stasis` to deliver an environment pointing to the latest commit of `romancal`'s `main` branch. This should also typically include updated and newly-released versions of `rad` and `roman_datamodels`. The commit of `romancal` used should also bump the pins of `stpipe` and `stcal`.
