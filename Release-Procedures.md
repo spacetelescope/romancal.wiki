@@ -249,4 +249,9 @@ pip install romancal==a.b.c
 
 ## Delivering an intermediate release
 
-An "intermediate" release is an internal-only release that does NOT go to PyPI, and only uses `stasis` to deliver an environment pointing to the latest commit of `romancal`'s `main` branch. This should also typically include updated and newly-released versions of `rad` and `roman_datamodels`. The commit of `romancal` used should also bump the pins of `stpipe` and `stcal`.
+An "intermediate" release is an internal-only release that does NOT go to PyPI, and only uses `stasis` to deliver an environment pointing to the latest commit of `romancal`'s `main` branch. This should also typically include updated and newly-released versions of `rad` and `roman_datamodels`. The commit of `romancal` used will typically also bump the pins of other dependencies (`stpipe`, `stcal`, etc). Generally this process involves:
+- Making releases of all dev dependencies (typically `rad` and `roman_datamodels` and often `stcal`). Maintainers should communicate the required releases and expected versions.
+- Once dependencies are released, open a PR to `romancal` updating the dependency pins to select the latest version and to disallow future minor versions (which are expected to be incompatible. Major version upper pins can be used for packages that follow strict semantic versioning).
+- Run regression tests on the above PR to test that the new releases are compatible.
+- Once the tests pass and maintainer(s) approve, merge the PR.
+- Use stasis (skipping regression tests since they were run above) to make the intermediate release from the commit produced by the merged PR.
