@@ -146,17 +146,7 @@ At this point, you should have the release branch checked out and ready to tag. 
    git push upstream a.b.c
    ```
 
-# 5. Maintain the stable branch (if necessary)
-
-The `stable` branch points to the latest official release of `romancal`. If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
-
-```shell
-git checkout stable
-git reset --hard a.b.c
-git push upstream stable --force
-```
-
-# 6. Publish to `test.pypi.org`
+# 5. Publish to `test.pypi.org`
 
 This step is optional, but it is a good smoke check, especially if there have been any changes to the install procedure (i.e. `setup.py`, `setup.cfg`, `pyproject.toml`) since the last release, or any changes to `README.md` or anything else that gets included in `long_description` in `setup.cfg`.
 
@@ -201,7 +191,7 @@ pip install twine build
 
 6. If the package looks good on test.pypi.org and installs OK and the tests pass, then proceed.
 
-# 8. Make a GitHub release and publish the package to PyPI
+# 7. Make a GitHub release and publish the package to PyPI
 
 ## Create a new GitHub release
 
@@ -225,7 +215,7 @@ Additionally, you can test installing the new version with `pip`:
 pip install romancal==a.b.c
 ```
 
-# 9. Prepare `main` / `master` for further development
+# 8. Prepare `main` / `master` for further development
 
 1. **If the commit with the release tag is not on `main` / `master`**, you should tag the next commit on `main` / `master` with a development tag (i.e. if we just released version `1.2.1` on `release/1.2.x`, the development tag should be `1.2.2.dev` on the `main` / `master` commit directly after the divergence). This allows `setuptools-scm` to show the correct version when installing the package locally (`pip install .`).
    ```
@@ -235,7 +225,7 @@ pip install romancal==a.b.c
    git push upstream a.b.d.dev
    ```
 
-# 10. Deliver the release to DMS
+# 9. Deliver the release to DMS
 
 1. Backup the `dev` directory from https://bytesalad.stsci.edu/ui/repos/tree/General/roman-pipeline/dev to a new directory under `build/` with the released version name; for example, `roman-pipeline/build/0.18.0/`
 2. Create a new `stasis` delivery configuration (`.ini`) with a new revision number. See [the documentation](https://github.com/spacetelescope/stasis/blob/master/README.md#step-2-create-a-delivery-configuration) for instructions [and an example for `ROMANDP`](https://ssb.stsci.edu/zburnett/ROMANDP-0.18.0-3.ini). Put it on the shared drive, or at a publicly accessible URL.
