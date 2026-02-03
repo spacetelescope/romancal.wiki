@@ -3,9 +3,9 @@ This guide assumes that you have cloned `romancal`, and added a remote named `up
 git remote add upstream https://github.com/spacetelescope/romancal.git
 ```
 
-Before starting the release process, ensure that the latest [Jenkins regression test run for the `main` / `master` branch](https://plwishmaster.stsci.edu:8081/blue/organizations/jenkins/RT%2FRoman/activity) has passed successfully.
+Before starting the release process, ensure that the latest [regression test run for the `main` branch](https://github.com/spacetelescope/RegressionTests/actions/workflows/romancal.yml) passed successfully.
 
-# 1. Update metadata in the `main` / `master` branch
+# 1. Update metadata in the `main` branch
 
 1. Run `towncrier build` with the desired release version, to build the next changelog entry in `CHANGES.rst` from fragments in the `changes/` directory:
 
@@ -37,7 +37,7 @@ git push <UserName> release_metadata
 
 5. Create a Pull Request from the `release_metadata` branch on **your fork** to `spacetelescope/romancal`.
 
-If this release is a cherry-picked patch to an release branch, make the changes on the `master` branch first, then cherry-pick and modify as needed over to the release branch. Note that cherry-picked release branches may also need to change `JenkinsfileRT`, so artifact publication happens when then regression tests pass.
+If this release is a cherry-picked patch to an release branch, make the changes on the `main` branch first, then cherry-pick and modify as needed over to the release branch. Note that cherry-picked release branches may also need to change `JenkinsfileRT`, so artifact publication happens when then regression tests pass.
 
 # 2. Create or update the release branch
 
@@ -45,10 +45,10 @@ If you're making a major or minor version release, then the release branch will 
 
 ## New major / minor version
 
-1. Fetch and checkout the upstream `main` / `master`:
+1. Fetch and checkout the upstream `main`:
    ```shell
    git fetch --all --tags
-   git checkout -t upstream/master
+   git checkout -t upstream/main
    ```
 
 2. Inspect the log to ensure that no commits have snuck in since your change log update:
@@ -76,16 +76,16 @@ In the case of a patch release, the release branch will already exist.
    git pull
    ```
 
-2. Cherry-pick relevant commits from `main` / `master` that should be included in the patch release (including the new changelog commit):
+2. Cherry-pick relevant commits from `main` that should be included in the patch release (including the new changelog commit):
    ```shell
    git cherry-pick ...
    ```
 
 > [!TIP]
-> Alternatively, you can pull **all** changes from `master` into the release branch:
+> Alternatively, you can pull **all** changes from `main` into the release branch:
 > ```shell
 > git fetch upstream
-> git pull upstream master
+> git pull upstream main
 > ```
 
 3. Push updates to the upstream remote:
@@ -94,13 +94,13 @@ In the case of a patch release, the release branch will already exist.
    ```
 
 > [!IMPORTANT]
-> If the release branch has diverged from `master`, you will have to run the regression tests on the release branch and have them pass to be able to do the automated release to DMS (see the DMS release section below for details). Additionally, you should tag `main` / `master` with a development tag (i.e. `1.8.9dev`) so the locally-installed version shows correctly.
+> If the release branch has diverged from `main`, you will have to run the regression tests on the release branch and have them pass to be able to do the automated release to DMS (see the DMS release section below for details). Additionally, you should tag `main` with a development tag (i.e. `1.8.9dev`) so the locally-installed version shows correctly.
 
 #### Tips for `git cherry-pick`
 
-Say a bug needs to be fixed in `0.16.0`, and is also present in `master`.
+Say a bug needs to be fixed in `0.16.0`, and is also present in `main`.
 
-1. Fix the bug on `master` through a PR. Merge it and get the hash of the commit. As an example, let's say the commit hash is `f41120e`.
+1. Fix the bug on `main` through a PR. Merge it and get the hash of the commit. As an example, let's say the commit hash is `f41120e`.
 
 2. Cherry pick all commits that need to be included in the patch release.
    ```shell
@@ -215,12 +215,12 @@ Additionally, you can test installing the new version with `pip`:
 pip install romancal==a.b.c
 ```
 
-# 8. Prepare `main` / `master` for further development
+# 8. Prepare `main` for further development
 
-1. **If the commit with the release tag is not on `main` / `master`**, you should tag the next commit on `main` / `master` with a development tag (i.e. if we just released version `1.2.1` on `release/1.2.x`, the development tag should be `1.2.2.dev` on the `main` / `master` commit directly after the divergence). This allows `setuptools-scm` to show the correct version when installing the package locally (`pip install .`).
+1. **If the commit with the release tag is not on `main`**, you should tag the next commit on `main` with a development tag (i.e. if we just released version `1.2.1` on `release/1.2.x`, the development tag should be `1.2.2.dev` on the `main` commit directly after the divergence). This allows `setuptools-scm` to show the correct version when installing the package locally (`pip install .`).
    ```
    git fetch upstream
-   git checkout upstream/master
+   git checkout upstream/main
    git tag -a a.b.d.dev -m "development tag after divergence"
    git push upstream a.b.d.dev
    ```
